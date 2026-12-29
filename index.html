@@ -41,11 +41,8 @@ if (tg) { tg.ready(); tg.expand(); }
 
 const TYPES = ["Barsiisaa","Konkolaachisaa","Gurgurtaa","Hojii humnaa","Kan biraa"];
 // Sample jobs only. Real jobs will come from the server later.
-const jobs = [
-  {title:"Barsiisaa herregaa (fakkeenya)",type:"Barsiisaa",town:"Adaamaa",pay:"Waliigalteen",date:"Amajjii 15",phone:"0900000000"},
-  {title:"Konkolaachisaa (fakkeenya)",type:"Konkolaachisaa",town:"Bishooftuu",pay:"Waliigalteen",date:"Amajjii 20",phone:"0900000000"},
-  {title:"Gurgurtuu suuqii (fakkeenya)",type:"Gurgurtaa",town:"Adaamaa",pay:"Waliigalteen",date:"Amajjii 25",phone:"0900000000"}
-];
+let jobs = [];
+  
 const view = document.getElementById("view");
 const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const options = first => `<option value="">${first}</option>` + TYPES.map(t => `<option>${t}</option>`).join("");
@@ -128,6 +125,10 @@ document.addEventListener("click", e => {
   if (b) b.dataset.job ? go("detail", b.dataset.job) : go(b.dataset.go);
 });
 go("home");
+fetch("jobs.json?v=" + Date.now())
+  .then(r => r.json())
+  .then(data => { jobs = data; })
+  .catch(() => alert("Hojiiwwan fe'uu hin dandeenye."));
 </script>
 </body>
 </html>
