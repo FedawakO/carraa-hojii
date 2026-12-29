@@ -88,13 +88,12 @@ const screens = {
       <input name="date" placeholder="Guyyaa dhumaa" required>
       <input name="phone" type="tel" placeholder="Lakkoofsa bilbilaa" required>
       <button class="main">Ergi</button></form>`;
-    document.getElementById("f").onsubmit = e => {
+        document.getElementById("f").onsubmit = e => {
       e.preventDefault();
-      jobs.unshift(Object.fromEntries(new FormData(e.target)));
-      view.innerHTML = `<p>Yaaliif dabalameera. Ammatti hin olkaa’amu.</p>
-        <button class="main" data-go="list">Hojiiwwan ilaali</button>`;
+      const job = Object.fromEntries(new FormData(e.target));
+      if (tg && location.search.includes("send=1")) tg.sendData(JSON.stringify(job));
+      else alert("Bot keessaa 'Hojjetaa barbaadi' tuqi.");
     };
-  },
   me() {
     view.innerHTML = `<h2>Eenyummaa</h2>
       <input id="town" placeholder="Magaalaa" value="${esc(profile.town)}">
